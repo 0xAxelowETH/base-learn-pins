@@ -3,6 +3,8 @@
 # The private key comes from PRIVATE_KEY in .env (gitignored); without it, a hidden prompt asks for it.
 # Run from the project folder:  powershell -File scripts\deploy-and-claim.ps1
 $ErrorActionPreference = 'Stop'
+Set-Location (Join-Path $PSScriptRoot '..')
+if (-not (Get-Command cast -ErrorAction SilentlyContinue)) { $env:Path = "$env:USERPROFILE\.foundry\bin;$env:Path" }
 $Rpc = 'https://sepolia.base.org'
 $Pin = '0x075eB9Dc52177Aa3492E1D26f0fDE3d729625d2F'
 
