@@ -1,8 +1,8 @@
 # Deploys a Base Learn exercise solution to Base Sepolia, then submits it to that exercise's pin contract,
 # which tests it and mints the (soulbound) pin NFT to the sender.
 # The private key comes from PRIVATE_KEY in .env (gitignored); without it, a hidden prompt asks for it.
-# Usage (from anywhere):  powershell -File scripts\deploy-and-claim.ps1 -Exercise basic|storage
-param([Parameter(Mandatory = $true)][ValidateSet('basic', 'storage')][string]$Exercise)
+# Usage (from anywhere):  powershell -File scripts\deploy-and-claim.ps1 -Exercise basic|storage|control
+param([Parameter(Mandatory = $true)][ValidateSet('basic', 'storage', 'control')][string]$Exercise)
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 if (-not (Get-Command cast -ErrorAction SilentlyContinue)) { $env:Path = "$env:USERPROFILE\.foundry\bin;$env:Path" }
@@ -10,6 +10,7 @@ if (-not (Get-Command cast -ErrorAction SilentlyContinue)) { $env:Path = "$env:U
 $Exercises = @{
     basic   = @{ Contract = 'src/BasicMath.sol:BasicMath';             Pin = '0x075eB9Dc52177Aa3492E1D26f0fDE3d729625d2F'; Name = 'Basic Contracts Pin' }
     storage = @{ Contract = 'src/EmployeeStorage.sol:EmployeeStorage'; Pin = '0x567452C6638c0D2D9778C20a3D59749FDCaa7aB3'; Name = 'Storage Pin' }
+    control = @{ Contract = 'src/ControlStructures.sol:ControlStructures'; Pin = '0xF4D953A3976F392aA5509612DEfF395983f22a84'; Name = 'Control Structures Pin' }
 }
 $ex = $Exercises[$Exercise]
 $Rpc = 'https://sepolia.base.org'
